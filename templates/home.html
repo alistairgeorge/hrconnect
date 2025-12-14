@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Vulnerable Web App</title>
+    <link rel="stylesheet" href="/bootstrap.min.css" />
+  </head>
+  <body>
+    {% include "nav.html" %}
+    <section id="hero" class="px-4 py-5 my-5 text-center">
+      <h1 class="display-5 fw-bold text-body-emphasis">AppName</h1>
+      <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Neque ipsam nam sequi velit maxime praesentium laboriosam cumque quibusdam quaerat autem nihil debitis nesciunt tempore iusto dolorem delectus ea minima quam, dolor in vitae obcaecati? Delectus cupiditate asperiores cumque incidunt ut quo, repellat unde quasi? Placeat reprehenderit at blanditiis sint veritatis?
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+          <button type="button" data-bs-toggle="modal" data-bs-target="#logInModal" class="btn btn-primary btn-lg px-4 gap-3">
+            Log in
+          </button>
+          <a class="btn" href="#" class="btn btn-outline-secondary btn-lg px-4">
+            Learn more
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="logInModal" tabindex="-1" aria-labelledby="logInModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="logInModalLabel">Login</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+          <form action="/login" method="POST">
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+              />
+              <button class="btn mt-3 btn-light" id="showPasswordButton">
+                Show password
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <script>
+      let showPasswordButton = document.getElementById("showPasswordButton");
+      let passwordInput = document.getElementById("password");
+
+      if (showPasswordButton && passwordInput) {
+        showPasswordButton.addEventListener("click", function (event) {
+          event.preventDefault();
+          let isShowing = passwordInput.type === "text";
+          passwordInput.type = isShowing ? "password" : "text";
+          showPasswordButton.textContent = isShowing
+            ? "Show password"
+            : "Hide password";
+        });
+      }
+    </script>
+    <script src="/bootstrap.min.js"></script>
+  </body>
+</html>
